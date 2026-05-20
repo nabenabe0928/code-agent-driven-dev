@@ -1,0 +1,23 @@
+{
+    "hooks": {
+        "Stop": [
+            {
+                "matcher": "Write|Edit",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/formats.sh\"",
+                        "timeout": 120,
+                        "statusMessage": "Running linters..."
+                    },
+                    {
+                        "type": "command",
+                        "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/tests.sh\"",
+                        "timeout": 120,
+                        "statusMessage": "Running tests..."
+                    }
+                ]
+            }
+        ]
+    }
+}
